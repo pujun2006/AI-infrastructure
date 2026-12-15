@@ -26,7 +26,7 @@ $$C_{(M, N)} = A_{(M, K)} \times B_{(K, N)}$$
 
 $$\text{FLOPs}_{\text{GEMM}} = 2 \times M \times K \times N$$
 
-* **仅读输入 $A$、读权重 $B$、写输出 $C$ 的理想最少访存字节数（设每元素占 $\text{bytes\_per\_elem}$ 字节）：**
+* **仅读输入 $A$、读权重 $B$、写输出 $C$ 的理想最少访存字节数（设每元素占 bytes_per_elem 字节）：**
 
 $$\text{Bytes}_{\text{GEMM}} = (M \cdot K + K \cdot N + M \cdot N) \times \text{bytes\_per\_elem}$$
 
