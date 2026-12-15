@@ -28,11 +28,13 @@ $$\text{FLOPs}_{\text{GEMM}} = 2 \times M \times K \times N$$
 
 * **仅读输入 $A$、读权重 $B$、写输出 $C$ 的理想最少访存字节数（设每元素占 bytes_per_elem 字节）：**
 
-$$\text{Bytes}_{\text{GEMM}} = (M \cdot K + K \cdot N + M \cdot N) \times \text{bytes}_{\text{per\_elem}}$$
+<img width="381" height="55" alt="3eff8c03-ccef-4001-ba14-94aeb1427461" src="https://github.com/user-attachments/assets/872c6545-1372-4daa-8068-90ab83546b69" />
+
 
 * **理想算术强度（Arithmetic Intensity，不计缓存复用与权重跨 Batch 复用）：**
+当$$ K 较大时：
+<img width="870" height="80" alt="9ada7dbb-e5b8-4a58-9558-34e037ebe495" src="https://github.com/user-attachments/assets/be88619f-0a6a-415a-a6f2-3ca52a965d58" />
 
-$$\text{AI}_{\text{GEMM}} = \frac{2 M K N}{(M K + K N + M N) \cdot \text{bytes\_per\_elem}} \approx \frac{2 M N}{M + N} \cdot \frac{1}{\text{bytes\_per\_elem}} \quad (\text{当 } K \text{ 较大时})$$
 
 从这个近似式可以看出：当 $M$ 很小（如 Decode 阶段 $B=1, S=1 \Rightarrow M=1$）时，$\frac{2 M N}{M + N} \approx 2$，算术强度极低，必然受限于**显存带宽**；当 $M$ 增大（如大 Batch 或长 Prefill）时，算术强度随 $M$ 提升，逐步向**计算受限**靠拢。
 
