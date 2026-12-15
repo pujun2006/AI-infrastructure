@@ -33,7 +33,8 @@ $$\text{FLOPs}_{\text{GEMM}} = 2 \times M \times K \times N$$
 
 * **理想算术强度（Arithmetic Intensity，不计缓存复用与权重跨 Batch 复用）：**
 
-当$$ K $$较大时：
+当 K 较大时：
+
 <img width="870" height="80" alt="9ada7dbb-e5b8-4a58-9558-34e037ebe495" src="https://github.com/user-attachments/assets/be88619f-0a6a-415a-a6f2-3ca52a965d58" />
 
 
