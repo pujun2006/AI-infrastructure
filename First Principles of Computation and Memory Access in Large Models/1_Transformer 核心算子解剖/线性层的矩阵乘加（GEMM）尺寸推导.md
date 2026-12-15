@@ -11,7 +11,7 @@
 * $T = B \times S$：当前步参与计算的**总 Token 数**（常作为 GEMM 的 $M$ 维度）
 * $d_{\text{model}}$（或 $h$）：隐藏层维度（Hidden Size）
 * $n_h$：Query 注意力头数（Number of Attention Heads）
-* $n_{kv}$：Key / Value 注意力头数（MHA 中 $n_{kv} = n_h$；GQA 中 $1 < n_{kv} < n_h$；MQA 中 $n_{kv} = 1$）
+* $n_{kv}$：Key / Value 注意力头数（多头注意力MHA 中 $n_{kv} = n_h$；多查询注意力GQA 中 $1 < n_{kv} < n_h$；分组查询注意力MQA 中 $n_{kv} = 1$）
 * $d_h$：每个注意力头的维度（Head Dimension，通常 $d_h = d_{\text{model}} / n_h$，部分模型如 DeepSeek MLA 或特殊配置会独立设置 $d_h$）
 * $d_{\text{ff}}$（或 $d_{\text{intermediate}}$）：前馈网络（FFN）中间隐藏层维度（传统 ReLU/GELU FFN 通常为 $4 d_{\text{model}}$；SwiGLU 门控 FFN 常见约为 $\frac{8}{3} d_{\text{model}}$ 并对齐到 128 或 256 的倍数）
 
