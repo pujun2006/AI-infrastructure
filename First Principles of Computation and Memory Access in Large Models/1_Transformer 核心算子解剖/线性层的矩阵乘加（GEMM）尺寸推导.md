@@ -28,7 +28,7 @@ $$\text{FLOPs}_{\text{GEMM}} = 2 \times M \times K \times N$$
 
 * **仅读输入 $A$、读权重 $B$、写输出 $C$ 的理想最少访存字节数（设每元素占 bytes_per_elem 字节）：**
 
-$$\text{Bytes}_{\text{GEMM}} = (M \cdot K + K \cdot N + M \cdot N) \times \text{bytes\_per\_elem}$$
+$$\text{Bytes}_{\text{GEMM}} = (M \cdot K + K \cdot N + M \cdot N) \times \text{bytes}_{\text{per\_elem}}$$
 
 * **理想算术强度（Arithmetic Intensity，不计缓存复用与权重跨 Batch 复用）：**
 
