@@ -39,7 +39,36 @@ $$\text{FLOPs}_{\text{GEMM}} = 2 \times M \times K \times N$$
 <img width="870" height="80" alt="9ada7dbb-e5b8-4a58-9558-34e037ebe495" src="https://github.com/user-attachments/assets/be88619f-0a6a-415a-a6f2-3ca52a965d58" />
 
 
-从这个近似式可以看出：当 $M$ 很小（如 Decode 阶段 $B=1, S=1 \Rightarrow M=1$）时，$\frac{2 M N}{M + N} \approx 2$，算术强度极低，必然受限于**显存带宽**；当 $M$ 增大（如大 Batch 或长 Prefill）时，算术强度随 $M$ 提升，逐步向**计算受限**靠拢。
+从这个近似式可以看出：当 $M$ 很小（如 Decode 阶段 $B=1, S=1 \Rightarrow M=1$）时，<img width="101" height="39" alt="4cb50aaa-51f0-4c7f-a432-f6b8bfeb365e" src="https://github.com/user-attachments/assets/7bed3b56-bbdc-4009-a723-78966dbc9fac" />，算术强度极低，必然受限于**显存带宽**；当 $M$ 增大（如大 Batch 或长 Prefill）时，算术强度随 $M$ 提升，逐步向**计算受限**靠拢。
+
+注：**算术强度**（也常称计算强度 / Operational Intensity）指**每从内存搬运 1 字节（Byte）数据，能执行多少次浮点运算（FLOPs）**。它是判断计算任务是受限于**访存带宽**还是**算力上限**的核心指标。
+
+$$\text{Arithmetic Intensity} = \frac{\text{Total FLOPs}}{\text{Bytes Accessed}}$$
+
+---
+
+### 为什么算术强度决定性能瓶颈？
+
+在 GPU 或加速器上，计算单元很快，但从显存读取数据需要时间。把算术强度放进 **Roofline 模型**中看，横轴是算术强度，纵轴是实际吞吐（FLOP/s）：
+<img width="1180" height="630" alt="6774bdb1-4920-4ec7-8b71-c33db76014f3" src="https://github.com/user-attachments/assets/cdf5d42f-e8d0-4f66-a36b-da36532fddec" />
+
+
+* **访存受限（Memory-bound，算术强度较低）**：算力单元经常“等数据”，实际吞吐受限于内存带宽（斜线区间）。例如逐元素操作、LayerNorm、Softmax 或大模型推理的 Decode 阶段。
+* **算力受限（Compute-bound，算术强度较高）**：数据复用充分，算力单元满载运行，实际吞吐受限于峰值算力（水平线区间）。例如大尺寸矩阵乘法（GEMM）或大模型训练/推理的 Prefill 阶段。
+* **拐点（Ridge Point）**：硬件峰值算力与内存带宽的比值（$\text{Peak FLOP/s} \div \text{Bandwidth}$）。算术强度高于拐点倾向于算力受限，低于拐点则倾向于访存受限。
+
+---
+
+
+
+---
+
+### 如何提升算术强度？
+
+1. **算子融合（Operator Fusion）**：把相邻操作合并，中间结果留在寄存器或共享内存，避免反复写回显存再读出。
+2. **分块与数据复用（Tiling / Blocking）**：利用 SRAM、L2/L1 Cache 或 Shared Memory 提高块内复用率。
+3. **增大 Batch Size / 序列长度**：在推理或矩阵计算中摊薄权重读取的字节开销。
+4. **低精度量化（如 FP16/BF16/FP8/INT4）**：减少单次搬运的字节数；若计算量不变，访存字节下降会使算术强度升高（同时要注意不同精度对应的硬件峰值算力也会变化）。
 
 ---
 
