@@ -131,11 +131,11 @@ $$N_{QKV} = (n_h + 2n_{kv}) \cdot d_h$$
 
 如对比图所示，传统 FFN 只有“升维（Up）+ 降维（Down）”两个线性层，而 SwiGLU 引入了并行的“门控（Gate）”分支，与“升维（Up）”分支做逐元素乘法后再进入“降维（Down）”层。
 
-设输入归一化后的张量为 $X \in \mathbb{R}^{B \times S \times d_{\text{model}}}$，展平后 $M = B \cdot S$，$K_{\text{in}} = d_{\text{model}}$，中间扩展维度为 $d_{\text{ff}}$：
+设输入归一化后的张量为 $X \in \mathbb{R}^{B \times S \times d_{\text{model}}}$，展平后 $M = B \cdot S$，<img width="136" height="30" alt="2f7e02f4-670e-4ef2-877f-4c571e5d39c4" src="https://github.com/user-attachments/assets/3bbbad93-3560-4cc7-9595-599c2d0a89e3" />，中间扩展维度为 $d_{\text{ff}}$：
 
 ### 1. 门控投影（Gate Projection，$W_{\text{gate}}$）
 
-* **维度：** $M = B \cdot S$，$K = d_{\text{model}}$，$N = d_{\text{ff}}$
+* **维度：** <img width="374" height="35" alt="076d159a-ed24-470d-9850-5d2e6d8bde90" src="https://github.com/user-attachments/assets/35c041f7-50c1-490e-b6d9-905a57ec63a8" />
 * **计算：** $H_{\text{gate}} = X W_{\text{gate}}$，随后经激活函数（如 SiLU / Swish）得到门控权重 $\text{SiLU}(X W_{\text{gate}})$
 * **参数量：** $d_{\text{model}} \cdot d_{\text{ff}}$
 * **前向 GEMM FLOPs：** $2 B S \cdot d_{\text{model}} \cdot d_{\text{ff}}$
