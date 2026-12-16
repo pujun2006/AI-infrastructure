@@ -142,8 +142,8 @@ $$N_{QKV} = (n_h + 2n_{kv}) \cdot d_h$$
 
 <img width="820" height="215" alt="dab13d45-82c5-4765-9f92-0c54066069e4" src="https://github.com/user-attachments/assets/4d535180-ec86-40e9-90dd-746da39039fc" />
 
+<img width="871" height="76" alt="39ee61c0-324a-425e-b6e5-64104e47175b" src="https://github.com/user-attachments/assets/06588674-c974-4e3f-9337-80593e329731" />
 
-*(注：工程上常把 $W_{\text{gate}}$ 与 $W_{\text{up}}$ 合并为单个矩阵乘 $X [W_{\text{gate}}, W_{\text{up}}]$，此时 $M = B \cdot S$，$K = d_{\text{model}}$，$N = 2 d_{\text{ff}}$。)*
 
 ### 3. 降维投影（Down Projection，W_down）
 
