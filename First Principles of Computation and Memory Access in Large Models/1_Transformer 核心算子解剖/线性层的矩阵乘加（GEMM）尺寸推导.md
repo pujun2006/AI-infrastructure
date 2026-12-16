@@ -126,6 +126,8 @@ $$N_{QKV} = (n_h + 2n_{kv}) \cdot d_h$$
 ## 三、 前馈网络线性层：FFN 门控与升降维
 
 现代主流 LLM普遍采用带门控机制的 SwiGLU 前馈网络，取代早期的两层 ReLU/GELU FFN。
+<img width="1131" height="636" alt="9505ee83-8d20-4a84-a456-38f411183490" src="https://github.com/user-attachments/assets/db135e13-dd39-4f31-838b-9ca9c16559c5" />
+
 
 如对比图所示，传统 FFN 只有“升维（Up）+ 降维（Down）”两个线性层，而 SwiGLU 引入了并行的“门控（Gate）”分支，与“升维（Up）”分支做逐元素乘法后再进入“降维（Down）”层。
 
