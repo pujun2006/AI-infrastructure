@@ -133,28 +133,22 @@ $$N_{QKV} = (n_h + 2n_{kv}) \cdot d_h$$
 
 设输入归一化后的张量为 $X \in \mathbb{R}^{B \times S \times d_{\text{model}}}$，展平后 $M = B \cdot S$，<img width="136" height="30" alt="2f7e02f4-670e-4ef2-877f-4c571e5d39c4" src="https://github.com/user-attachments/assets/3bbbad93-3560-4cc7-9595-599c2d0a89e3" />，中间扩展维度为 $d_{\text{ff}}$：
 
-### 1. 门控投影（Gate Projection，$W_{\text{gate}}$）
+### 1. 门控投影（Gate Projection，W_gate）
 
-* **维度：** <img width="374" height="35" alt="076d159a-ed24-470d-9850-5d2e6d8bde90" src="https://github.com/user-attachments/assets/35c041f7-50c1-490e-b6d9-905a57ec63a8" />
-* **计算：** $H_{\text{gate}} = X W_{\text{gate}}$，随后经激活函数（如 SiLU / Swish）得到门控权重 $\text{SiLU}(X W_{\text{gate}})$
-* **参数量：** $d_{\text{model}} \cdot d_{\text{ff}}$
-* **前向 GEMM FLOPs：** $2 B S \cdot d_{\text{model}} \cdot d_{\text{ff}}$
+<img width="731" height="215" alt="007340f6-9fb7-4654-b893-94640a7c35b6" src="https://github.com/user-attachments/assets/91efa249-6555-400b-b49e-1c47c7005c9e" />
 
-### 2. 升维投影（Up Projection，$W_{\text{up}}$）
 
-* **维度：** $M = B \cdot S$，$K = d_{\text{model}}$，$N = d_{\text{ff}}$
-* **计算：** $H_{\text{up}} = X W_{\text{up}}$，随后与门控分支做逐元素哈达玛积（Element-wise Product）：$H_{\text{mid}} = \text{SiLU}(X W_{\text{gate}}) \odot (X W_{\text{up}})$
-* **参数量：** $d_{\text{model}} \cdot d_{\text{ff}}$
-* **前向 GEMM FLOPs：** $2 B S \cdot d_{\text{model}} \cdot d_{\text{ff}}$
+### 2. 升维投影（Up Projection，W_up）
+
+<img width="820" height="215" alt="dab13d45-82c5-4765-9f92-0c54066069e4" src="https://github.com/user-attachments/assets/4d535180-ec86-40e9-90dd-746da39039fc" />
+
 
 *(注：工程上常把 $W_{\text{gate}}$ 与 $W_{\text{up}}$ 合并为单个矩阵乘 $X [W_{\text{gate}}, W_{\text{up}}]$，此时 $M = B \cdot S$，$K = d_{\text{model}}$，$N = 2 d_{\text{ff}}$。)*
 
-### 3. 降维投影（Down Projection，$W_{\text{down}}$）
+### 3. 降维投影（Down Projection，W_down）
 
-* **维度：** $M = B \cdot S$，$K = d_{\text{ff}}$，$N = d_{\text{model}}$
-* **计算：** $Y_{\text{ffn}} = H_{\text{mid}} W_{\text{down}}$，输出形状还原为 $(B, S, d_{\text{model}})$
-* **参数量：** $d_{\text{ff}} \cdot d_{\text{model}}$
-* **前向 GEMM FLOPs：** $2 B S \cdot d_{\text{ff}} \cdot d_{\text{model}}$
+<img width="605" height="186" alt="fd6ef709-56f4-4b6a-9900-230a0dfa0e86" src="https://github.com/user-attachments/assets/b13efc0a-fc10-4b7e-851d-b6fc2a402604" />
+
 
 ### 为什么 SwiGLU 的 $d_{\text{ff}}$ 约为 $\frac{8}{3} d_{\text{model}}$？
 
