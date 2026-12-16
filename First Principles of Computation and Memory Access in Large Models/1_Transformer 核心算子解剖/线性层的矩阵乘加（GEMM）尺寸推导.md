@@ -79,27 +79,8 @@ $$\text{Arithmetic Intensity} = \frac{\text{Total FLOPs}}{\text{Bytes Accessed}}
 
 ### 1. Q、K、V 投影（独立或合并 GEMM）
 
-输入隐藏状态为 $X \in \mathbb{R}^{B \times S \times d_{\text{model}}}$，展平后 $A \in \mathbb{R}^{M \times d_{\text{model}}}$（$M = B \cdot S$）。
+<img width="606" height="605" alt="c1aea2fa-6f20-405d-aea4-cac6cf910d8a" src="https://github.com/user-attachments/assets/b9a745f5-9cdf-4926-95c0-16b3ead4b40b" />
 
-* **Query 投影（$W_Q$）：**
-* 维度：$M = B \cdot S$，$K = d_{\text{model}}$，$N_Q = n_h \cdot d_h$
-* 输出：$Q \in \mathbb{R}^{B \times S \times (n_h \cdot d_h)}$（随后重塑为 $(B, n_h, S, d_h)$）
-* 参数量：$d_{\text{model}} \cdot (n_h d_h)$
-* 前向 FLOPs：$2 B S \cdot d_{\text{model}} \cdot (n_h d_h)$
-
-
-* **Key 投影（$W_K$）：**
-* 维度：$M = B \cdot S$，$K = d_{\text{model}}$，$N_K = n_{kv} \cdot d_h$
-* 输出：$K_{\text{proj}} \in \mathbb{R}^{B \times S \times (n_{kv} \cdot d_h)}$
-* 参数量：$d_{\text{model}} \cdot (n_{kv} d_h)$
-* 前向 FLOPs：$2 B S \cdot d_{\text{model}} \cdot (n_{kv} d_h)$
-
-
-* **Value 投影（$W_V$）：**
-* 维度：$M = B \cdot S$，$K = d_{\text{model}}$，$N_V = n_{kv} \cdot d_h$
-* 输出：$V_{\text{proj}} \in \mathbb{R}^{B \times S \times (n_{kv} \cdot d_h)}$
-* 参数量：$d_{\text{model}} \cdot (n_{kv} d_h)$
-* 前向 FLOPs：$2 B S \cdot d_{\text{model}} \cdot (n_{kv} d_h)$
 
 
 
