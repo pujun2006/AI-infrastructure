@@ -119,7 +119,7 @@ $$N_{QKV} = (n_h + 2n_{kv}) \cdot d_h$$
 <img width="585" height="190" alt="9717948f-0bf3-4d62-bed8-c851c3c9d24e" src="https://github.com/user-attachments/assets/062482db-0941-46b9-a986-89d80d82404d" />
 
 
-可见，只要 $n_h d_h = d_{\text{model}}$，O 投影的 GEMM 尺寸与 Q 投影完全对称（$K$ 与 $N$ 互换），参数量与 FLOPs 相同。
+可见，只要 $n_h d_h = d_{\text{model}}$，O 投影的 GEMM 尺寸与 Q 投影完全对称（K 与 N 互换），参数量与 FLOPs 相同。
 
 ---
 
