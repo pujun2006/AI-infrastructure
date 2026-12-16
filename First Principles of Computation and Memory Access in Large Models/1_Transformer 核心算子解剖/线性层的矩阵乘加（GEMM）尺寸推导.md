@@ -112,14 +112,12 @@ $$N_{QKV} = (n_h + 2n_{kv}) \cdot d_h$$
 <img width="880" height="100" alt="1ea8b550-baf9-4bed-bc93-7994a257e815" src="https://github.com/user-attachments/assets/57693e34-0392-452e-b4f6-2541ed1f152e" />
 
 
-### 2. O 投影（Output Projection，$W_O$）
+### 2. O 投影（Output Projection，Wo）
 
-注意力计算完成后，各头输出经拼接与维度整理，回到形状 $(B, S, n_h \cdot d_h)$，展平为 $M = B \cdot S$、$K_O = n_h \cdot d_h$ 的输入矩阵，再映射回模型隐藏维度 $N_O = d_{\text{model}}$：
+注意力计算完成后，各头输出经拼接与维度整理，回到形状 $(B, S, n_h \cdot d_h)$，展平为 $M = B \cdot S$、<img width="149" height="29" alt="4a0b9fdf-2d79-4cc7-97e6-c866dca0f4f8" src="https://github.com/user-attachments/assets/64facb16-b45a-4ee2-b759-9fb717819b52" />的输入矩阵，再映射回模型隐藏维度 $N_O = d_{\text{model}}$：
 
-* **维度：** $M = B \cdot S$，$K_O = n_h \cdot d_h$，$N_O = d_{\text{model}}$
-* **输出：** $Y_O \in \mathbb{R}^{B \times S \times d_{\text{model}}}$
-* **参数量：** $(n_h d_h) \cdot d_{\text{model}}$
-* **前向 FLOPs：** $2 B S \cdot (n_h d_h) \cdot d_{\text{model}}$
+<img width="585" height="190" alt="9717948f-0bf3-4d62-bed8-c851c3c9d24e" src="https://github.com/user-attachments/assets/062482db-0941-46b9-a986-89d80d82404d" />
+
 
 可见，只要 $n_h d_h = d_{\text{model}}$，O 投影的 GEMM 尺寸与 Q 投影完全对称（$K$ 与 $N$ 互换），参数量与 FLOPs 相同。
 
