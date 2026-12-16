@@ -73,6 +73,7 @@ $$\text{Arithmetic Intensity} = \frac{\text{Total FLOPs}}{\text{Bytes Accessed}}
 ## 二、 注意力模块线性层：QKV 投影与 O 投影
 
 注意力模块包含将输入映射为 Query、Key、Value 的投影层，以及将多头拼接结果映射回隐藏维度的输出投影层（O 投影）。
+<img width="940" height="625" alt="ebe47f50-2132-4afc-9010-c22fd7f3dae3" src="https://github.com/user-attachments/assets/3b97e700-ecb1-4048-a6f2-750fc88955c6" />
 
 如上图所示，输入序列经线性层拆分为多头进入 Scaled Dot-Product Attention，合并后再经过输出线性层（Linear）映射回原始维度。
 
