@@ -186,5 +186,5 @@ $$3 \cdot d_{\text{model}} \cdot d_{\text{ff}} = 8 d_{\text{model}}^2 \implies d
 ## 五、 硬件视角下的三个关键推论
 
 * **张量并行（TP）切分点：** 对 $W_Q, W_K, W_V, W_{\text{gate}}, W_{\text{up}}$ 常按输出列维度（Column Parallel）**切分，各卡独立算出一部分输出，无需立即通信；对 $W_O, W_{\text{down}}$ 则常按**输入行维度（Row Parallel）切分，各卡算出部分和后通过 `AllReduce` 汇总。
-* **MoE（混合专家）模型的 FFN 变化：** 若将单组稠密 FFN 替换为 $E$ 个专家、每个 Token 路由激活 Top-$k$ 个专家，则实际参与当前 Token 计算的 FFN 门控/升降维 FLOPs 会乘以激活专家数 $k$（而非总专家数 $E$），而权重显存则需按总专家数 $E$（或切分后的每卡专家数）存放。
+* **MoE（混合专家）模型的 FFN 变化：** 若将单组稠密 FFN 替换为 $E$ 个专家、每个 Token 路由激活 Top-k 个专家，则实际参与当前 Token 计算的 FFN 门控/升降维 FLOPs 会乘以激活专家数 $k$（而非总专家数 $E$），而权重显存则需按总专家数 $E$（或切分后的每卡专家数）存放。
 * **非 GEMM 开销不可忽略：** 当 $M$ 很小时，注意力核心计算、RMSNorm、RoPE 与元素级乘加虽然 FLOPs 占比小，但内存读写次数多，在算子未融合时会显著拉低整体吞吐。
