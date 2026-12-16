@@ -176,22 +176,8 @@ $$3 \cdot d_{\text{model}} \cdot d_{\text{ff}} = 8 d_{\text{model}}^2 \implies d
 
 ### 代入具体数值算一遍
 
-假设某单层配置为：$d_{\text{model}} = 4096$，$n_h = 32$，$n_{kv} = 8$（GQA 4:1），$d_h = 128$，$d_{\text{ff}} = 14336$，当前批次处理 $B = 2, S = 512 \Rightarrow M = 1024$：
+<img width="721" height="495" alt="d514bea8-7874-4e9e-ba04-5722167a341a" src="https://github.com/user-attachments/assets/d61e60d1-3c1e-4787-9ff5-7a05546d8367" />
 
-1. **Q / K / V 投影：**
-* Q：$(1024, 4096, 4096)$，参数 $16.78\text{M}$，FLOPs $\approx 34.36\text{ G}$
-* K 与 V 各：$(1024, 4096, 1024)$，单层参数各 $4.19\text{M}$，FLOPs 各 $\approx 8.59\text{ G}$
-* 合并 QKV 后单次 GEMM 形状为 $(1024, 4096, 6144)$。
-
-
-2. **O 投影：**
-* $(1024, 4096, 4096)$，参数 $16.78\text{M}$，FLOPs $\approx 34.36\text{ G}$。
-
-
-3. **SwiGLU 三层：**
-* Gate 与 Up 各：$(1024, 4096, 14336)$，单层参数各 $58.72\text{M}$，FLOPs 各 $\approx 120.26\text{ G}$
-* Down：$(1024, 14336, 4096)$，参数 $58.72\text{M}$，FLOPs $\approx 120.26\text{ G}$
-* 仅 FFN 三个线性层就占了单层约 $176.16\text{M}$ 参数和约 $360.78\text{ G}$ 前向 FLOPs，远超注意力线性层。
 
 
 
