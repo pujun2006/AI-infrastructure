@@ -93,8 +93,8 @@ $$\text{Arithmetic Intensity} = \frac{\text{Total FLOPs}}{\text{Bytes Accessed}}
 
 合并成一个大 GEMM 可以减少 Kernel 启动开销，并让三个投影共享同一份输入矩阵 $X$ 的读取。总参数量与总 FLOPs 等于三者之和：
 
-* $\text{Params}_{QKV} = d_{\text{model}} \cdot (n_h + 2 n_{kv}) \cdot d_h$
-* $\text{FLOPs}_{QKV} = 2 B S \cdot d_{\text{model}} \cdot (n_h + 2 n_{kv}) \cdot d_h$
+<img width="490" height="100" alt="c531cce1-6f63-4fff-8995-98e5f12bffff" src="https://github.com/user-attachments/assets/c3c279f9-efd6-49a5-a080-d3bfbe09cc65" />
+
 
 在标准 MHA（$n_{kv} = n_h, n_h d_h = d_{\text{model}}$）下，$N_{QKV} = 3 d_{\text{model}}$；在 GQA（如 $n_h = 32, n_{kv} = 8$）下，$N_{QKV} = (32 + 16) d_h = 1.5 d_{\text{model}}$，K/V 投影的权重与计算量大幅缩减。
 
