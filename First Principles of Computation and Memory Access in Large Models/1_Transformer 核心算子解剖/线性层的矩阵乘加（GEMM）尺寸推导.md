@@ -96,7 +96,8 @@ $$\text{Arithmetic Intensity} = \frac{\text{Total FLOPs}}{\text{Bytes Accessed}}
 <img width="490" height="100" alt="c531cce1-6f63-4fff-8995-98e5f12bffff" src="https://github.com/user-attachments/assets/c3c279f9-efd6-49a5-a080-d3bfbe09cc65" />
 
 
-在标准 MHA（$n_{kv} = n_h, n_h d_h = d_{\text{model}}$）下，$N_{QKV} = 3 d_{\text{model}}$；在 GQA（如 $n_h = 32, n_{kv} = 8$）下，$N_{QKV} = (32 + 16) d_h = 1.5 d_{\text{model}}$，K/V 投影的权重与计算量大幅缩减。
+<img width="880" height="100" alt="1ea8b550-baf9-4bed-bc93-7994a257e815" src="https://github.com/user-attachments/assets/57693e34-0392-452e-b4f6-2541ed1f152e" />
+
 
 ### 2. O 投影（Output Projection，$W_O$）
 
