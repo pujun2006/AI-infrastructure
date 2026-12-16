@@ -91,7 +91,7 @@ $$\text{Arithmetic Intensity} = \frac{\text{Total FLOPs}}{\text{Bytes Accessed}}
 * $K = d_{\text{model}}$
 * $N_{QKV} = (n_h + 2 n_{kv}) \cdot d_h$
 
-**注3：$N_{QKV} = (n_h + 2 n_{kv}) \cdot d_h$**：公式中的 **“2”**，是因为注意力投影中同时包含了 **Key ($K$)** 和 **Value ($V$)** 两个矩阵，且它们各自的注意力头数都等于 $n_{kv}$。工程上把 $W_Q, W_K, W_V$ 沿输出维度拼接成一个大权重矩阵 $W_{QKV}$。拼接后的总输出列数 $N_{QKV}$ 就是三者输出维度之和：
+**注3：上式中2的来由**：因为注意力投影中同时包含了 **Key ($K$)** 和 **Value ($V$)** 两个矩阵，且它们各自的注意力头数都等于 $n_{kv}$。工程上把 $W_Q, W_K, W_V$ 沿输出维度拼接成一个大权重矩阵 $W_{QKV}$。拼接后的总输出列数 $N_{QKV}$ 就是三者输出维度之和：
 
 $$N_{QKV} = \underbrace{n_h \cdot d_h}_{W_Q\text{ 维度}} + \underbrace{n_{kv} \cdot d_h}_{W_K\text{ 维度}} + \underbrace{n_{kv} \cdot d_h}_{W_V\text{ 维度}}$$
 
@@ -100,10 +100,8 @@ $$N_{QKV} = \underbrace{n_h \cdot d_h}_{W_Q\text{ 维度}} + \underbrace{n_{kv} 
 $$N_{QKV} = (n_h + 2n_{kv}) \cdot d_h$$
 
 #### 三种注意力机制下的特例
+<img width="828" height="170" alt="8ca23a2a-eaa9-4331-bd7e-7bb1aac380cb" src="https://github.com/user-attachments/assets/bcee9cf5-fc82-4236-8169-286822498e60" />
 
-* **MHA（多头注意力）**：$n_{kv} = n_h$，此时 $N_{QKV} = (n_h + 2n_h) \cdot d_h = 3 n_h d_h$（即常见的大矩阵输出为 $3 d_{\text{model}}$）。
-* **GQA（分组查询注意力）**：$1 < n_{kv} < n_h$，直接套用 $(n_h + 2n_{kv}) \cdot d_h$。
-* **MQA（多查询注意力）**：$n_{kv} = 1$，此时 $N_{QKV} = (n_h + 2) \cdot d_h$。
 
 
 合并成一个大 GEMM 可以减少 Kernel 启动开销，让三个投影共享同一份输入矩阵 $X$ 的读取，并提升GEMM的并行效率。总参数量与总 FLOPs 等于三者之和：
